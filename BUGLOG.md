@@ -8,7 +8,15 @@
 
 ## Test results
 
-Before fixes, 22 passed and 17 failed out of 39. After fixes, 28 passed and 11 failed out of 39. No previously passing test failed. The remaining failures concern other complaints in the full project.
+The first set of fixes moved the supplied suite from 22/39 to 28/39 passing. The follow-up fixes below resolve the remaining failures.
+
+| Symptom | Root cause | Fix | Verification |
+| --- | --- | --- | --- |
+| Expired holds block slots and count toward the limit | Queries included all active rows regardless of expiry | Filter active holds by expiry | Hold expiry and limit tests |
+| Expired or repeated confirmations create bookings | Confirmation did not check expiry or return the existing booking | Check expiry and return the original booking on retry | Confirmation tests |
+| Concurrent requests can hold the same slot | Availability checks and inserts were separate operations | Use SQLite write transactions and unique booking indexes in migration 002 | Concurrent hold and database uniqueness tests |
+| Notice checks depend on the server time zone | Slot start was parsed in local time | Convert IST dates with the existing time helper | Notice and grid tests |
+| Weekend and special-date prices are wrong | Local weekday calculation and comparison against date objects | Use the IST weekday and a set of special dates | Pricing tests |
 
 ## Page evidence
 
