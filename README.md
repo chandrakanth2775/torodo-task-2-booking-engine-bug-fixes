@@ -30,3 +30,15 @@ Use Node.js 22.13 or newer. No package installation is needed.
     npm run demo
 
 Open http://localhost:3000/?pitch=VN-C1&date=2026-12-19 to inspect the Saturday slots.
+
+## Reviewer walkthrough
+
+This focused debugging exercise covers three reported booking issues.
+
+| Issue | Fix | Evidence |
+| --- | --- | --- |
+| C2 | Respect late closing on Fridays and Saturdays | Slot tests and screenshots |
+| C3 | Start peak pricing at 17:00 and display paise as rupees | Pricing and formatting tests |
+| C5 | Normalize supported Indian phone formats | Hold tests and screenshots |
+
+The recorded suite moved from 22/39 to 28/39 passing. Eleven tests remained failing for other complaints. See [BUGLOG.md](BUGLOG.md) for details.
